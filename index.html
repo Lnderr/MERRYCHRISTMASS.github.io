@@ -299,14 +299,8 @@
   </div>
 
   <div class="snow" id="snow"></div>
-  <audio id="bgMusic" loop preload="metadata">
-    <source src="music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.mp3" type="audio/mpeg" />
-    <source src="music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.m4a" type="audio/mp4" />
-    <source src="music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.ogg" type="audio/ogg" />
-    <source src="music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.wav" type="audio/wav" />
-    <source src="music/song.mp3" type="audio/mpeg" />
-  </audio>
-  <button class="music-control" id="musicBtn" type="button" title="It's Beginning to Look a Lot Like Christmas — Johnny Mathis">♫ Play music</button>
+  <audio id="bgMusic" loop preload="metadata"></audio>
+  <button class="music-control" id="musicBtn" type="button" title="It's Beginning to Look a Lot Like Christmas (from Home for Christmas) — Johnny Mathis">♫ Play (Johnny Mathis)</button>
 
   <header class="hero">
     <div class="hero-inner">
@@ -450,18 +444,16 @@
     const musicBtn = document.getElementById("musicBtn");
     const SONG_LABEL = "Johnny Mathis";
     const MUSIC_CANDIDATES = [
-      "music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.mp3",
-      "music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.m4a",
-      "music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.ogg",
-      "music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.wav",
+      encodeURI("music/Johnny Mathis - It's Beginning to Look a Lot Like Christmas (from Home for Christmas).mp3"),
       "music/song.mp3"
     ];
     let musicCandidateIdx = 0;
     let musicLoadFailed = false;
+    music.src = MUSIC_CANDIDATES[0];
 
     function syncMusicLabel() {
       if (musicLoadFailed) {
-        musicBtn.textContent = "♫ Check music/ filename";
+        musicBtn.textContent = "♫ Audio unavailable";
       } else if (!music.paused) {
         musicBtn.textContent = `♫ Pause (${SONG_LABEL})`;
       } else {
@@ -478,7 +470,7 @@
         musicLoadFailed = true;
         syncMusicLabel();
       }
-    }, true);
+    });
 
     music.addEventListener("play", syncMusicLabel);
     music.addEventListener("pause", syncMusicLabel);
