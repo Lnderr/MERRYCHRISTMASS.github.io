@@ -685,36 +685,36 @@ God bless you always, my love. Merry Christmas, Hannie. ♡`;
 
     // ---------- Reminders Jar ----------
     const reminders = [
-  "You make ordinary days feel way brighter than they have any right to be.",
-  "I'm really proud of how hard you try, even when things feel heavy.",
-  "You deserve patience, soft mornings, and good food every single day.",
-  "My favorite part of the day is usually talking to you.",
-  "Don't forget to drink water and rest today, okay? ♡",
-  "Thank you for being yourself,it's my favorite thing about you.",
-  "I still smile whenever I think about our little memories together.",
-  "Even on quiet days when we're apart, you're still on my mind.",
-  "Your laugh is one of my favorite sounds in the world.",
-  "You don't have to be strong every single second, you can lean on me too.",
-  "I love the way you care about the people around you.",
-  "Every small win you get deserves to be celebrated.",
-  "I'm grateful for every late-night chat, random thought, and inside joke.",
-  "You look happiest when you're just being unapologetically you.",
-  "If today feels messy, take it one breath and one hour at a time.",
-  "I'd still pick you in every timeline and every season.",
-  "Thank you for making my life feel warmer just by being in it.",
-  "You're allowed to say no, slow down, and protect your peace.",
-  "I still miss you even when we just talked five minutes ago.",
-  "Your kindness leaves a mark even when you don't notice it.",
-  "Here's to more street food runs, random trips, and cozy nights.",
-  "No matter how busy life gets, I'm always in your corner.",
-  "You bring so much grace into spaces that used to feel heavy.",
-  "Keep that soft heart of yours, it's rare.",
-  "I love how our simplest memories are the ones I replay most.",
-  "You're doing better than your brain is giving you credit for right now.",
-  "May your coffee be warm, your commute easy, and your heart light.",
-  "I can't wait for the next photo we get to add to our wall.",
-  "Being loved by you, and loving you, is my favorite blessing.",
-  "Merry Christmas, Hannie kooo; I'm cheering for you always. ♡"
+      "You make ordinary days feel way brighter than they have any right to be.",
+      "I'm really proud of how hard you try, even when things feel heavy.",
+      "You deserve patience, soft mornings, and good food every single day.",
+      "My favorite part of the day is usually talking to you.",
+      "Don't forget to drink water and rest today, okay? ♡",
+      "Thank you for being yourself,it's my favorite thing about you.",
+      "I still smile whenever I think about our little memories together.",
+      "Even on quiet days when we're apart, you're still on my mind.",
+      "Your laugh is one of my favorite sounds in the world.",
+      "You don't have to be strong every single second, you can lean on me too.",
+      "I love the way you care about the people around you.",
+      "Every small win you get deserves to be celebrated.",
+      "I'm grateful for every late-night chat, random thought, and inside joke.",
+      "You look happiest when you're just being unapologetically you.",
+      "If today feels messy, take it one breath and one hour at a time.",
+      "I'd still pick you in every timeline and every season.",
+      "Thank you for making my life feel warmer just by being in it.",
+      "You're allowed to say no, slow down, and protect your peace.",
+      "I still miss you even when we just talked five minutes ago.",
+      "Your kindness leaves a mark even when you don't notice it.",
+      "Here's to more street food runs, random trips, and cozy nights.",
+      "No matter how busy life gets, I'm always in your corner.",
+      "You bring so much grace into spaces that used to feel heavy.",
+      "Keep that soft heart of yours, it's rare.",
+      "I love how our simplest memories are the ones I replay most.",
+      "You're doing better than your brain is giving you credit for right now.",
+      "May your coffee be warm, your commute easy, and your heart light.",
+      "I can't wait for the next photo we get to add to our wall.",
+      "Being loved by you, and loving you, is my favorite blessing.",
+      "Merry Christmas, Hannie kooo; I'm cheering for you always. ♡"
     ];
     let lastReminder = -1;
     const reminderText = document.getElementById("reminderText");
@@ -738,7 +738,9 @@ God bless you always, my love. Merry Christmas, Hannie. ♡`;
       { icon: "💋", title: "Kisses", desc: "As much kisses as youu wanttt hehehe" },
       { icon: "📞", title: "Late-Night Call", desc: "Uninterrupted quality time with me and lambing (BBT!?)." },
       { icon: "🤗", title: "Unlimited Hugs", desc: "Redeemable anytime you miss me :>> (no expiration)." },
-      { icon: "👑", title: "Princess Treatment", desc: "Yes challenge sakin, bawal ako mag no (im scared)." }
+      { icon: "👑", title: "Princess Treatment", desc: "Yes challenge sakin, bawal ako mag no (im scared)." },
+      { icon: "💌", title: "Love Letter", desc: "One extra-long letter whenever you need a pick-me-up." },
+      { icon: "🌙", title: "Sleep Call", desc: "Stay on call till you drift off—goodnight kisses included." }
     ];
     let giftTaps = 0;
 
@@ -770,7 +772,7 @@ God bless you always, my love. Merry Christmas, Hannie. ♡`;
         surpriseMessage.textContent = "The lid popped off! One more tap! (2 / 3) ✨";
       } else if (giftTaps === 3) {
         giftHint.textContent = "Merry Christmas, Hannie! ♡";
-        surpriseMessage.textContent = "Surprise! Your present is a promise: I'll keep choosing you, cheering for you, and making more memories with you. Plus, here are 4 little coupons just for you:";
+        surpriseMessage.textContent = "Surprise! Your present is a promise: I'll keep choosing you, cheering for you, and making more memories with you. Plus, here are 6 little coupons just for you:";
         couponsGrid.classList.add("show");
         const rect = gift.getBoundingClientRect();
         spawnBurst(rect.left + rect.width / 2, rect.top + 30, 30);
