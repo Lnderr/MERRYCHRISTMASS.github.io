@@ -1,1581 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Youu</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-body{
-font-family:'Poppins',sans-serif;
-background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
-background-size:400% 400%;
-animation:bg 12s ease infinite;
-overflow:hidden;
-color:#522;
-}
-
-@keyframes bg{
-0%{background-position:0 50%}
-50%{background-position:100% 50%}
-100%{background-position:0 50%}
-}
-
-.page{
-display:none;
-min-height:100vh;
-justify-content:center;
-align-items:center;
-padding:24px;
-position:relative;
-}
-
-.active{
-display:flex;
-}
-
-.card{
-width:min(95%,480px);
-background:rgba(255,255,255,.78);
-backdrop-filter:blur(18px);
-padding:32px;
-border-radius:28px;
-box-shadow:0 20px 60px rgba(0,0,0,.2);
-text-align:center;
-z-index:10;
-}
-
-h1{
-font-family:'Playfair Display',serif;
-font-size:2.2rem;
-margin:.5rem 0 1rem;
-}
-
-p{
-line-height:1.7;
-}
-
-button{
-border:none;
-border-radius:999px;
-padding:14px 24px;
-margin:8px;
-background:#ff4d88;
-color:#fff;
-font-weight:600;
-cursor:pointer;
-transition:.25s;
-box-shadow:0 10px 25px rgba(255,77,136,.35);
-}
-
-button:hover{
-transform:translateY(-2px);
-}
-
-.secondary{
-background:#fff;
-color:#ff4d88;
-}
-
-.emoji{
-font-size:64px;
-}
-
-.small{
-font-size:.9rem;
-opacity:.75;
-margin-top:8px;
-}
-
-
-/* ========================================= */
-/* GALLERY                                   */
-/* ========================================= */
-
-.gallery{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-margin:18px 0;
-}
-
-.ph{
-background:#fff;
-border-radius:18px;
-padding:7px;
-box-shadow:0 8px 20px rgba(0,0,0,.08);
-overflow:hidden;
-aspect-ratio:1/1;
-}
-
-.ph img{
-width:100%;
-height:100%;
-display:block;
-object-fit:cover;
-border-radius:13px;
-}
-
-
-/* ========================================= */
-/* HEARTS                                    */
-/* ========================================= */
-
-.heart{
-position:fixed;
-bottom:-20px;
-animation:float 7s linear forwards;
-pointer-events:none;
-z-index:5;
-}
-
-@keyframes float{
-to{
-transform:translateY(-120vh);
-opacity:0;
-}
-}
-
-
-/* ========================================= */
-/* MUSIC                                     */
-/* ========================================= */
-
-#musicToggle{
-position:fixed;
-bottom:20px;
-right:20px;
-display:none;
-z-index:999;
-padding:10px 16px;
-font-size:.85rem;
-}
-
-#musicGate{
-position:fixed;
-inset:0;
-z-index:1000;
-opacity:1;
-transition:opacity 1.2s ease;
-}
-
-#musicGate.fade-out{
-opacity:0;
-pointer-events:none;
-}
-
-#musicGate .card{
-transition:1.2s ease;
-}
-
-#musicGate.fade-out .card{
-opacity:0;
-transform:scale(.95) translateY(-10px);
-}
-
-
-/* ========================================= */
-/* PAGE 1                                    */
-/* ========================================= */
-
-#p1{
-opacity:0;
-transform:scale(1.03);
-transition:1.2s ease;
-}
-
-#p1.fade-in{
-opacity:1;
-transform:scale(1);
-}
-
-
-/* ========================================= */
-/* NO BUTTON                                 */
-/* ========================================= */
-
-#no{
-position:absolute;
-}
-
-#no.shake{
-animation:shake .22s ease;
-}
-
-@keyframes shake{
-0%{transform:translateX(0)}
-25%{transform:translateX(-5px)}
-50%{transform:translateX(5px)}
-75%{transform:translateX(-4px)}
-100%{transform:translateX(0)}
-}
-
-#excuse{
-position:absolute;
-left:50%;
-top:-30px;
-transform:translateX(-50%);
-background:#fff;
-color:#ff4d88;
-padding:4px 10px;
-border-radius:999px;
-font-size:.75rem;
-font-weight:600;
-white-space:nowrap;
-opacity:0;
-transition:.2s;
-pointer-events:none;
-}
-
-#excuse.show{
-opacity:1;
-transform:translateX(-50%) translateY(-4px);
-}
-
-
-/* ========================================= */
-/* YES                                       */
-/* ========================================= */
-
-.card.movie-out{
-animation:movieOut .9s cubic-bezier(.22,1,.36,1) forwards;
-}
-
-@keyframes movieOut{
-0%{
-transform:scale(1) rotate(0);
-opacity:1;
-}
-
-30%{
-transform:scale(1.06) rotate(-2deg);
-}
-
-100%{
-transform:scale(.75) rotate(6deg);
-opacity:0;
-filter:blur(8px);
-}
-}
-
-.yes-pop{
-animation:yesPop .35s ease;
-}
-
-@keyframes yesPop{
-0%{transform:scale(1)}
-50%{transform:scale(1.18)}
-100%{transform:scale(1)}
-}
-
-
-/* ========================================= */
-/* MOVIE TICKET                              */
-/* ========================================= */
-
-.ticket{
-width:min(95%,460px);
-background:#fff8ef;
-border-radius:24px;
-overflow:hidden;
-box-shadow:0 20px 50px rgba(0,0,0,.18);
-position:relative;
-z-index:10;
-}
-
-.ticket::before,
-.ticket::after{
-content:"";
-position:absolute;
-width:26px;
-height:26px;
-background:#f5bfd4;
-border-radius:50%;
-top:50%;
-transform:translateY(-50%);
-}
-
-.ticket::before{
-left:-13px;
-}
-
-.ticket::after{
-right:-13px;
-}
-
-.ticket-top{
-background:#ff4d88;
-color:white;
-padding:18px;
-}
-
-.stub{
-font-size:.75rem;
-letter-spacing:3px;
-opacity:.9;
-}
-
-.cinema{
-margin-top:6px;
-font-weight:600;
-}
-
-.ticket-body{
-padding:28px;
-text-align:center;
-}
-
-.movie{
-font-family:'Playfair Display',serif;
-font-size:2rem;
-color:#d6336c;
-}
-
-.names{
-margin:18px 0;
-font-size:1.15rem;
-font-weight:600;
-}
-
-.details{
-display:flex;
-justify-content:space-around;
-margin-top:18px;
-}
-
-.details span{
-display:block;
-font-size:.7rem;
-color:#888;
-}
-
-.details strong{
-font-size:1.15rem;
-}
-
-.ticket-bottom{
-padding:22px;
-border-top:2px dashed #ffc2d6;
-text-align:center;
-}
-
-.ticket.rip{
-animation:ripTicket .9s ease forwards;
-}
-
-@keyframes ripTicket{
-0%{
-transform:scale(1);
-opacity:1;
-}
-
-35%{
-transform:scale(1.04) rotate(-2deg);
-}
-
-100%{
-transform:translateY(-120px) rotate(8deg) scale(.82);
-opacity:0;
-filter:blur(10px);
-}
-}
-
-
-/* ========================================= */
-/* FALLING POLAROIDS                         */
-/* ========================================= */
-
-#p4{
-position:relative;
-overflow:hidden;
-}
-
-#p4 .card{
-position:relative;
-z-index:20;
-}
-
-.polaroid-rain{
-position:absolute;
-inset:0;
-overflow:hidden;
-pointer-events:none;
-z-index:2;
-}
-
-.falling-polaroid{
-position:absolute;
-top:-200px;
-width:135px;
-padding:10px 10px 24px;
-background:#fff;
-box-shadow:
-0 12px 30px rgba(0,0,0,.20),
-0 3px 8px rgba(0,0,0,.08);
-border-radius:2px;
-text-align:center;
-animation:polaroidFall linear forwards;
-will-change:transform;
-}
-
-.falling-photo{
-width:100%;
-height:110px;
-background:#fdf3f7;
-overflow:hidden;
-}
-
-.falling-photo img{
-width:100%;
-height:100%;
-display:block;
-object-fit:cover;
-}
-
-.falling-caption{
-font-size:9px;
-font-family:'Poppins',sans-serif;
-color:#777;
-margin-top:7px;
-letter-spacing:.3px;
-}
-
-@keyframes polaroidFall{
-
-0%{
-transform:
-translateY(-200px)
-rotate(var(--rotation));
-opacity:0;
-}
-
-10%{
-opacity:1;
-}
-
-25%{
-transform:
-translateY(25vh)
-rotate(calc(var(--rotation) + 8deg));
-}
-
-50%{
-transform:
-translateY(50vh)
-rotate(calc(var(--rotation) - 8deg));
-}
-
-75%{
-transform:
-translateY(75vh)
-rotate(calc(var(--rotation) + 5deg));
-}
-
-100%{
-transform:
-translateY(115vh)
-rotate(var(--rotation));
-opacity:.9;
-}
-
-}
-
-@media(max-width:500px){
-
-.falling-polaroid{
-width:105px;
-padding:8px 8px 18px;
-}
-
-.falling-photo{
-height:85px;
-}
-
-.falling-caption{
-font-size:8px;
-}
-
-}
-
-#p4 h1{
-color:#d6336c;
-}
-
-#p4 button{
-position:relative;
-z-index:30;
-}
-
-
-/* ========================================= */
-/* PAGE 6 — HANDWRITTEN LETTER              */
-/* ========================================= */
-
-#p6{
-overflow:hidden;
-}
-
-.letter-card{
-width:min(95%,500px);
-background:
-linear-gradient(
-rgba(255,250,235,.96),
-rgba(255,248,225,.96)
-);
-padding:38px 32px 30px;
-border-radius:5px;
-box-shadow:
-0 18px 45px rgba(0,0,0,.20),
-0 3px 8px rgba(0,0,0,.08);
-position:relative;
-transform:rotate(-1deg);
-z-index:10;
-}
-
-.letter-card::before{
-content:"";
-position:absolute;
-inset:0;
-background:
-repeating-linear-gradient(
-to bottom,
-transparent 0px,
-transparent 31px,
-rgba(190,170,150,.22) 32px
-);
-pointer-events:none;
-}
-
-.letter-tape{
-position:absolute;
-width:95px;
-height:25px;
-background:rgba(255,182,193,.55);
-top:-10px;
-left:50%;
-transform:
-translateX(-50%)
-rotate(-3deg);
-box-shadow:0 2px 5px rgba(0,0,0,.08);
-}
-
-.letter-content{
-position:relative;
-z-index:2;
-}
-
-.letter-title{
-font-family:'Caveat',cursive;
-font-size:2.5rem;
-color:#c94c72;
-margin-bottom:12px;
-}
-
-.letter-text{
-font-family:'Caveat',cursive;
-font-size:1.55rem;
-line-height:1.55;
-color:#5b4a45;
-text-align:left;
-}
-
-.letter-sign{
-font-family:'Caveat',cursive;
-font-size:1.7rem;
-text-align:right;
-margin-top:18px;
-color:#c94c72;
-}
-
-.letter-card button{
-font-family:'Poppins',sans-serif;
-position:relative;
-z-index:3;
-margin-top:20px;
-}
-
-
-/* ========================================= */
-/* PAGE 6 DECORATIONS                       */
-/* ========================================= */
-
-.letter-decoration{
-position:absolute;
-font-size:32px;
-opacity:.75;
-z-index:1;
-animation:tinyFloat 4s ease-in-out infinite;
-}
-
-.letter-decoration.one{
-top:10%;
-left:8%;
-}
-
-.letter-decoration.two{
-bottom:12%;
-right:8%;
-animation-delay:1s;
-}
-
-@keyframes tinyFloat{
-0%,100%{
-transform:translateY(0) rotate(-5deg);
-}
-
-50%{
-transform:translateY(-8px) rotate(5deg);
-}
-}
-
-
-/* ========================================= */
-/* PAGE 7                                    */
-/* ========================================= */
-
-#p7 .card{
-animation:finalAppear 1s ease;
-}
-
-@keyframes finalAppear{
-
-0%{
-opacity:0;
-transform:scale(.9) translateY(20px);
-}
-
-100%{
-opacity:1;
-transform:scale(1) translateY(0);
-}
-
-}
-
-</style>
-</head>
-
-<body>
-
-
-<!-- ========================================= -->
-<!-- MUSIC                                    -->
-<!-- ========================================= -->
-
-<audio id="bgMusic" loop preload="auto">
-<source src="music/song.mp3" type="audio/mpeg">
-</audio>
-
-<button id="musicToggle" onclick="toggleMusic()">
-🎵 Music: ON
-</button>
-
-
-<!-- ========================================= -->
-<!-- INTRO                                    -->
-<!-- ========================================= -->
-
-<section id="musicGate" class="page active">
-
-<div class="card">
-
-<div class="emoji">
-💌🎵
-</div>
-
-<h1>
-Before you continue...
-</h1>
-
-<p>
-I picked a little something to play while you look around.
-</p>
-
-<button onclick="startMusic()">
-🎵 Turn on the music
-</button>
-
-<p class="small">
-or continue silently, I won't judge :>
-</p>
-
-<button class="secondary" onclick="continueSilent()">
-Continue silently 🤫
-</button>
-
-</div>
-
-</section>
-
-
-<!-- ========================================= -->
-<!-- PAGE 1                                   -->
-<!-- ========================================= -->
-
-<section id="p1" class="page">
-
-<div class="card">
-
-<div class="emoji">
-🐱💌
-</div>
-
-<h1>
-HELLOOO!!
-</h1>
-
-<p>
-Ginawa ko tongg website nato para sauuu
-</p>
-
-<button onclick="show('p2')">
-Aysows ano gusto mo, Lander? ✨
-</button>
-
-</div>
-
-</section>
-
-
-<!-- ========================================= -->
-<!-- PAGE 2                                   -->
-<!-- ========================================= -->
-
-<section id="p2" class="page">
-
-<div class="card">
-
-<div class="emoji">
-🌷
-</div>
-
-<h1>
-Do you want to watch a movie with me?
-</h1>
-
-<div class="wrap">
-
-<div id="excuse"></div>
-
-<button id="yesBtn" onclick="yes()">
-YESSS 💖
-</button>
-
-<button id="no">
-Ayoko nga🙈
-</button>
-
-</div>
-
-<div class="small">
-Papayag ka talagaaa >:)
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ========================================= -->
-<!-- PAGE 3                                   -->
-<!-- ========================================= -->
-
-<section id="p3" class="page">
-
-<div class="ticket" id="ticket">
-
-<div class="ticket-top">
-
-<div class="stub">
-ADMIT ONE
-</div>
-
-<div class="cinema">
-🎬 Lander Pictures
-</div>
-
-</div>
-
-<div class="ticket-body">
-
-<div class="movie">
-Movie Date!? 🍿
-</div>
-
-<div class="names">
-Spider-Man: Brand New Day
-</div>
-
-<div class="details">
-
-<div>
-<span>ROW</span>
-<strong>A</strong>
-</div>
-
-<div>
-<span>SEAT</span>
-<strong>02</strong>
-</div>
-
-<div>
-<span>DATE</span>
-<strong>SPONTII</strong>
-</div>
-
-</div>
-
-</div>
-
-<div class="ticket-bottom">
-
-<button class="tear" onclick="tearTicket()">
-✂ Grab the Ticket!!
-</button>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ========================================= -->
-<!-- PAGE 4                                   -->
-<!-- ========================================= -->
-
-<section id="p4" class="page">
-
-<div
-class="polaroid-rain"
-id="polaroidRain">
-</div>
-
-<div class="card">
-
-<div class="emoji">
-📸
-</div>
-
-<h1>
-Our Little Gallery
-</h1>
-
-<p class="small">
-Future core memories incoming!? 🌸
-</p>
-
-<div class="gallery">
-
-<div class="ph">
-<img src="photos/photo1.webp" alt="Memory 1">
-</div>
-
-<div class="ph">
-<img src="photos/photo2.webp" alt="Memory 2">
-</div>
-
-<div class="ph">
-<img src="photos/photo3.webp" alt="Memory 3">
-</div>
-
-<div class="ph">
-<img src="photos/photo4.webp" alt="Memory 4">
-</div>
-
-</div>
-
-<button onclick="show('p5')">
-Ano 'to? random pics lang naman ah 🙄
-</button>
-
-</div>
-
-</section>
-
-
-<!-- ========================================= -->
-<!-- PAGE 5                                   -->
-<!-- ========================================= -->
-
-<section id="p5" class="page">
-
-<div class="card">
-
-<div class="emoji">
-🌙❤️
-</div>
-
-<h1>
-I LOVE YOUUUUU
-</h1>
-
-<p>
-Medyo magkalayo man tayo, pero that doesnt mean we cant make beautiful memories along the way
-</p>
-
-<p style="margin-top:14px;font-weight:600">
-— Diba? 😝
-</p>
-
-<button onclick="show('p6')">
-Nako... Nagtatampo parin ako sayo tskk😳
-</button>
-
-</div>
-
-</section>
-
-
-<!-- ========================================= -->
-<!-- PAGE 6 — HANDWRITTEN LETTER             -->
-<!-- ========================================= -->
-
-<section id="p6" class="page">
-
-<div class="letter-decoration one">
-🌸
-</div>
-
-<div class="letter-decoration two">
-💗
-</div>
-
-<div class="letter-card">
-
-<div class="letter-tape"></div>
-
-<div class="letter-content">
-
-<div class="letter-title">
-Dear Jaiii,
-</div>
-
-<div class="letter-text">
-
-<p>
-I don't really know how to put everything I feel into words,
-so I guess I'll just write it here.
-</p>
-
-<br>
-
-<p>
-Thank you for all the little things you do.
-Even the things you probably don't think much about
-mean more to me than you know.
-</p>
-
-<br>
-
-<p>
-I hope you know that I love you more than anything or anyone in the world, kahit na minsan di tayo masyado naguusap.
-</p>
-
-<br>
-
-<p>
-And if you'll let me,
-I'd like to love you for the rest of our life together hehe...
-</p>
-
-<div class="letter-sign">
-— Lander ♡
-</div>
-
-</div>
-
-<button onclick="show('p7')">
-Okay... Last nato PRAMIS 💌
-</button>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ========================================= -->
-<!-- PAGE 7                                   -->
-<!-- ========================================= -->
-
-<section id="p7" class="page">
-
-<div class="card">
-
-<div class="emoji">
-🌙❤️
-</div>
-
-<h1>
-Please dont lose your love for me, 🥺
-</h1>
-
-<p>
-Whatever happens in our future together...
-I'm really happy I get to love someone as special as you YAYAYYAYY!!
-</p>
-
-<p style="margin-top:14px;font-weight:600">
-I hope this made you smile. 😁🌷
-</p>
-
-</div>
-
-</section>
-
-
-<script>
-
-
-/* ========================================= */
-/* MUSIC                                     */
-/* ========================================= */
-
-const bgMusic =
-document.getElementById("bgMusic");
-
-const musicToggle =
-document.getElementById("musicToggle");
-
-
-/* Preload the song */
-
-bgMusic.load();
-
-
-function startMusic(){
-
-    /*
-    IMPORTANT:
-    This happens immediately from the button click.
-    There is NO setTimeout before play().
-    */
-
-    bgMusic.volume = 0.5;
-
-    bgMusic.currentTime = 0;
-
-    const playPromise = bgMusic.play();
-
-    if(playPromise !== undefined){
-
-        playPromise.then(()=>{
-
-            musicToggle.textContent =
-            "🎵 Music: ON";
-
-        }).catch(error=>{
-
-            console.log(
-            "Music playback error:",
-            error
-            );
-
-        });
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#8b1e2d" />
+  <title>Merry Christmas, Hannie ♡</title>
+  <style>
+    :root {
+      --red: #8b1e2d;
+      --deep: #43121d;
+      --cream: #fff7e9;
+      --gold: #e6c17a;
+      --green: #244b3a;
+      --ink: #39252a;
     }
-
-    /* Show music button */
-
-    musicToggle.style.display = "block";
-
-
-    /* Start visual transition */
-
-    const gate =
-    document.getElementById("musicGate");
-
-    const hello =
-    document.getElementById("p1");
-
-
-    gate.classList.add("fade-out");
-
-
-    /*
-    This 3000ms ONLY controls
-    when Page 1 appears.
-    It does NOT delay the music.
-    */
-
-    setTimeout(()=>{
-
-        gate.classList.remove("active");
-
-        hello.classList.add("active");
-
-        setTimeout(()=>{
-
-            hello.classList.add("fade-in");
-
-        },50);
-
-    },3000);
-
-}
-
-
-function continueSilent(){
-
-const gate =
-document.getElementById("musicGate");
-
-const hello =
-document.getElementById("p1");
-
-musicToggle.style.display="block";
-
-musicToggle.textContent="🔇 Music: OFF";
-
-gate.classList.add("fade-out");
-
-setTimeout(()=>{
-
-gate.classList.remove("active");
-
-hello.classList.add("active");
-
-setTimeout(()=>{
-
-hello.classList.add("fade-in");
-
-},50);
-
-},1200);
-
-}
-
-
-function toggleMusic(){
-
-if(bgMusic.paused){
-
-bgMusic.play();
-
-musicToggle.textContent="🎵 Music: ON";
-
-}else{
-
-bgMusic.pause();
-
-musicToggle.textContent="🔇 Music: OFF";
-
-}
-
-}
-
-
-/* ========================================= */
-/* PAGE NAVIGATION                           */
-/* ========================================= */
-
-function show(id){
-
-document.querySelectorAll(".page").forEach(p=>{
-
-p.classList.remove("active");
-
-});
-
-document.getElementById(id).classList.add("active");
-
-
-if(id==="p4"){
-
-startPolaroidRain();
-
-}
-
-}
-
-
-/* ========================================= */
-/* NO BUTTON                                 */
-/* ========================================= */
-
-const no =
-document.getElementById("no");
-
-const excuse =
-document.getElementById("excuse");
-
-const excuses=[
-
-"hala wait 😭",
-"nice try HAHAHA",
-"di pwede 😤",
-"wrong answer 🤨",
-"ayaw ko... char",
-"eh bakit 😭",
-"try mo ulit 😼",
-"no no no 🏃‍♀️"
-
-];
-
-
-function moveNoButton(){
-
-const w=280;
-const h=55;
-
-excuse.textContent=
-excuses[
-Math.floor(
-Math.random()*excuses.length
-)
-];
-
-excuse.classList.add("show");
-
-no.classList.add("shake");
-
-
-setTimeout(()=>{
-
-no.classList.remove("shake");
-
-no.style.left=
-Math.random()*w+"px";
-
-no.style.top=
-Math.random()*h+"px";
-
-},180);
-
-
-setTimeout(()=>{
-
-excuse.classList.remove("show");
-
-},900);
-
-}
-
-
-no.addEventListener(
-"mouseover",
-moveNoButton
-);
-
-
-no.addEventListener(
-"click",
-e=>{
-
-e.preventDefault();
-
-moveNoButton();
-
-}
-);
-
-
-/* ========================================= */
-/* YES                                       */
-/* ========================================= */
-
-function yes(){
-
-const card =
-document.querySelector("#p2 .card");
-
-const btn =
-document.getElementById("yesBtn");
-
-btn.classList.add("yes-pop");
-
-
-confetti({
-
-particleCount:180,
-spread:120,
-origin:{y:.65}
-
-});
-
-
-for(let i=0;i<18;i++){
-
-const h =
-document.createElement("div");
-
-h.className="heart";
-
-h.textContent =
-Math.random()>.5
-?"💖"
-:"🌸";
-
-h.style.left =
-(35+Math.random()*30)+"vw";
-
-h.style.bottom="35vh";
-
-h.style.fontSize =
-(20+Math.random()*20)+"px";
-
-document.body.appendChild(h);
-
-setTimeout(()=>{
-
-h.remove();
-
-},7000);
-
-}
-
-
-setTimeout(()=>{
-
-card.classList.add("movie-out");
-
-},180);
-
-
-setTimeout(()=>{
-
-card.classList.remove("movie-out");
-
-show("p3");
-
-},900);
-
-}
-
-
-/* ========================================= */
-/* TICKET                                    */
-/* ========================================= */
-
-function tearTicket(){
-
-const ticket =
-document.getElementById("ticket");
-
-
-confetti({
-
-particleCount:120,
-spread:90,
-origin:{y:.55}
-
-});
-
-
-ticket.classList.add("rip");
-
-
-setTimeout(()=>{
-
-ticket.classList.remove("rip");
-
-show("p4");
-
-},900);
-
-}
-
-
-/* ========================================= */
-/* FALLING POLAROIDS                         */
-/* ========================================= */
-
-const polaroidData=[
-
-{
-image:"photos/pix1.webp",
-caption:"a little memory"
-},
-
-{
-image:"photos/pix2.webp",
-caption:"pretty moments"
-},
-
-{
-image:"photos/pix3.webp",
-caption:"cozy days"
-},
-
-{
-image:"photos/pix4.webp",
-caption:"just for you"
-}
-
-];
-
-
-let polaroidInterval=null;
-
-
-function createPolaroid(){
-
-const container =
-document.getElementById(
-"polaroidRain"
-);
-
-const p =
-document.createElement("div");
-
-p.className=
-"falling-polaroid";
-
-
-const data =
-polaroidData[
-Math.floor(
-Math.random()*
-polaroidData.length
-)
-];
-
-
-p.innerHTML=`
-
-<div class="falling-photo">
-
-<img
-src="${data.image}"
-alt="Falling memory">
-
-</div>
-
-<div class="falling-caption">
-
-${data.caption}
-
-</div>
-
-`;
-
-
-p.style.left =
-(2+Math.random()*90)+"vw";
-
-
-const rotation =
--18+Math.random()*36;
-
-p.style.setProperty(
-"--rotation",
-rotation+"deg"
-);
-
-
-const duration =
-7+Math.random()*5;
-
-p.style.animationDuration =
-duration+"s";
-
-
-container.appendChild(p);
-
-
-setTimeout(()=>{
-
-p.remove();
-
-},(duration+1)*1000);
-
-}
-
-
-/* ========================================= */
-/* START POLAROID RAIN                       */
-/* ========================================= */
-
-function startPolaroidRain(){
-
-if(polaroidInterval){
-
-clearInterval(
-polaroidInterval
-);
-
-}
-
-
-const container =
-document.getElementById(
-"polaroidRain"
-);
-
-container.innerHTML="";
-
-
-/*
-First Polaroid waits 3 seconds.
-Then the next ones arrive
-every 700ms.
-*/
-
-for(let i=0;i<7;i++){
-
-setTimeout(()=>{
-
-createPolaroid();
-
-},3000+i*700);
-
-}
-
-
-polaroidInterval =
-setInterval(()=>{
-
-createPolaroid();
-
-},900);
-
-}
-
-
-/* ========================================= */
-/* BACKGROUND HEARTS                         */
-/* ========================================= */
-
-setInterval(()=>{
-
-const d =
-document.createElement("div");
-
-d.className="heart";
-
-d.textContent =
-Math.random()>.5
-?"❤"
-:"💖";
-
-d.style.left =
-Math.random()*100+"vw";
-
-d.style.fontSize =
-(16+Math.random()*18)+"px";
-
-document.body.appendChild(d);
-
-setTimeout(()=>{
-
-d.remove();
-
-},7000);
-
-},380);
-
-</script>
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--cream);
+      font-family: Georgia, "Times New Roman", serif; overflow-x: hidden;
+    }
+    button { font: inherit; cursor: pointer; }
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 10; overflow: hidden; }
+    .flake {
+      position: absolute; top: -20px; color: white; opacity: .8;
+      text-shadow: 0 0 8px #fff; animation: fall linear infinite;
+    }
+    @keyframes fall { to { transform: translate3d(35px, 110vh, 0) rotate(360deg); } }
+    .hero {
+      min-height: 100svh; display: grid; place-items: center; text-align: center;
+      padding: 80px 22px; color: var(--cream); position: relative; overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #a9434e 0, var(--red) 42%, var(--deep) 100%);
+    }
+    .hero::before, .hero::after {
+      content: "✦"; position: absolute; color: var(--gold); opacity: .5; font-size: 9rem;
+    }
+    .hero::before { left: 7%; top: 12%; }
+    .hero::after { right: 8%; bottom: 10%; font-size: 6rem; }
+    .hero-inner { max-width: 760px; position: relative; z-index: 1; }
+    .eyebrow { letter-spacing: .28em; text-transform: uppercase; color: var(--gold); font: 12px Arial, sans-serif; }
+    h1 { font-size: clamp(3rem, 10vw, 6.7rem); line-height: .98; margin: 22px 0; font-weight: 400; }
+    h1 span { color: var(--gold); font-style: italic; }
+    .hero p { font: 16px/1.8 Arial, sans-serif; max-width: 520px; margin: 22px auto 30px; color: #ffeadc; }
+    .button {
+      border: 1px solid var(--gold); background: var(--gold); color: var(--deep);
+      padding: 14px 25px; border-radius: 999px; transition: .25s; font: 13px Arial, sans-serif;
+      letter-spacing: .06em;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 10px 25px #1e071755; }
+    .button.outline { background: transparent; color: var(--cream); }
+    .music-control {
+      position: fixed; z-index: 20; right: 18px; top: 18px; border-radius: 99px;
+      background: #fff8e9ee; color: var(--deep); border: 1px solid #e6c17a;
+      padding: 10px 15px; font: 12px Arial, sans-serif; box-shadow: 0 5px 18px #0002;
+    }
+    section { padding: 90px 22px; }
+    .section-inner { max-width: 1000px; margin: auto; }
+    .section-kicker { text-align: center; color: var(--red); text-transform: uppercase; letter-spacing: .22em; font: 11px Arial, sans-serif; }
+    h2 { text-align: center; font-size: clamp(2.2rem, 6vw, 3.7rem); font-weight: 400; margin: 12px 0 18px; color: var(--deep); }
+    .intro { text-align: center; max-width: 650px; margin: 0 auto 42px; font: 15px/1.9 Arial, sans-serif; color: #735e5b; }
+    .letter-wrap { background: #fffdf7; padding: clamp(25px, 6vw, 58px); max-width: 760px; margin: auto; box-shadow: 0 20px 60px #5b26301a; border: 1px solid #eadcc5; position: relative; }
+    .letter-wrap::before { content: "♡"; position: absolute; right: 25px; top: 12px; color: #d7a5a0; font-size: 30px; }
+    .letter { font: 16px/2 Arial, sans-serif; white-space: pre-line; }
+    .signature { text-align: right; color: var(--red); font: italic 25px Georgia, serif; margin-top: 28px; }
+    .heart-collage {
+      width: min(100%, 720px); margin: 0 auto; position: relative;
+      filter: drop-shadow(0 18px 24px #42202a22);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      grid-template-rows: repeat(7, minmax(0, 1fr));
+      gap: clamp(2px, .65vw, 6px);
+      width: 100%;
+      aspect-ratio: 9 / 7;
+      overflow: visible;
+    }
+    .polaroid {
+      min-width: 0; min-height: 0; overflow: hidden;
+      background: #fff; padding: 3px;
+      box-shadow: 0 2px 7px #42202a22;
+      transition: transform .25s, filter .25s;
+      border-radius: 2px;
+    }
+    .polaroid:hover {
+      transform: scale(1.09); z-index: 2;
+      filter: brightness(1.08);
+    }
+    .polaroid img {
+      display: block; width: 100%; height: 100%;
+      min-height: 0; object-fit: cover; background: #eee4d8;
+    }
+    .polaroid p { display: none; }
+    .love-overlay {
+      position: absolute; left: 50%; top: 51%;
+      transform: translate(-50%, -50%) rotate(-7deg);
+      color: #211b1b; font: italic clamp(1.4rem, 4vw, 2.5rem) Georgia, serif;
+      text-shadow: 0 1px 5px #fff, 0 0 10px #fff;
+      pointer-events: none; opacity: .88;
+    }
+    .gallery-note { text-align:center; margin: 25px auto 0; color:#735e5b; font: italic 15px Georgia,serif; }
+    .surprise-section { background: #244b3a; color: var(--cream); text-align: center; }
+    .surprise-section h2 { color: var(--cream); }
+    .surprise-section .section-kicker { color: var(--gold); }
+    .gift {
+      width: 150px; height: 130px; margin: 30px auto; position: relative; cursor: pointer;
+      transition: transform .25s; filter: drop-shadow(0 12px 10px #10271e66);
+    }
+    .gift:hover { transform: translateY(-6px) rotate(-2deg); }
+    .gift-box { position: absolute; bottom: 0; width: 150px; height: 100px; background: #a72e3e; border: 3px solid #e6c17a; border-radius: 5px; }
+    .gift-box::before { content: ""; position: absolute; left: 61px; height: 100%; width: 22px; background: var(--gold); }
+    .gift-lid { position: absolute; top: 22px; left: -7px; width: 164px; height: 25px; background: #c74a50; border: 3px solid var(--gold); border-radius: 5px; }
+    .gift-lid::before { content: "∞"; position: absolute; top: -35px; left: 51px; color: var(--gold); font-size: 50px; }
+    #surpriseMessage { max-width: 570px; min-height: 70px; margin: 20px auto 0; font: 16px/1.8 Arial, sans-serif; color: #f8e9d5; }
+    .final { text-align: center; background: #fff7e9; padding-bottom: 110px; }
+    .final .big-heart { color: var(--red); font-size: 55px; animation: pulse 1.5s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.15); } }
+    footer { background: var(--deep); color: #e8cfae; text-align: center; padding: 25px; font: 12px Arial, sans-serif; letter-spacing: .08em; }
+    @media (max-width: 520px) {
+      section { padding: 70px 18px; }
+      .hero::before { font-size: 5rem; }
+      .hero::after { font-size: 4rem; }
+      .gallery { gap: 3px; }
+      .polaroid { padding: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+  <audio id="bgMusic" loop>
+    <!-- Put your music file at music/song.mp3, or change this path. -->
+    <source src="music/song.mp3" type="audio/mpeg" />
+  </audio>
+  <button class="music-control" id="musicBtn" type="button">♫ Play music</button>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">A little Christmas surprise</div>
+      <h1>Merry Christmas,<br /><span>Hannie</span> ♡</h1>
+      <p>I made a little corner of the internet just for you. Every part of it comes with a reminder of how special you are to me.</p>
+      <button class="button" onclick="document.getElementById('letterSection').scrollIntoView({behavior:'smooth'})">Open your present ↓</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="letterSection">
+      <div class="section-inner">
+        <div class="section-kicker">A letter for you</div>
+        <h2>Dear Hannie,</h2>
+        <p class="intro">A few words I wanted you to have this Christmas.</p>
+        <div class="letter-wrap">
+          <div class="letter">Merry Christmas, Hannie kooo! ♡
+
+I hope this little surprise makes you feel even a fraction of how much happiness you bring into my life. Thank you for being someone who makes ordinary days feel special. Even the smallest moments become memories I want to keep when they're with you.
+
+I hope your Christmas is full of warmth, laughter, good food, and all the things that make you happy. You deserve kindness not just today, but every day.
+
+Thank you for being you. I'm really grateful that I get to make memories with you, and I can't wait for all the little adventures still waiting for us.
+
+God bless you always, my love. Merry Christmas, Hannie. ♡</div>
+          <div class="signature">— Lander ♡</div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:#f2e8d8">
+      <div class="section-inner">
+        <div class="section-kicker">Little moments, big memories</div>
+        <h2>Our little gallery</h2>
+        <p class="intro">A collection of moments worth keeping. Replace these pictures with your own photos.</p>
+        <div class="heart-collage">
+          <div class="gallery" id="gallery"></div>
+        </div>
+        <p class="gallery-note">Love, in 33 little memories ♡</p>
+      </div>
+    </section>
+
+    <section class="surprise-section">
+      <div class="section-inner">
+        <div class="section-kicker">One more thing...</div>
+        <h2>A present for you</h2>
+        <p class="intro" style="color:#e6d9c8">There's something waiting inside. Tap the gift to open it.</p>
+        <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open the Christmas gift">
+          <div class="gift-lid"></div><div class="gift-box"></div>
+        </div>
+        <p id="surpriseMessage">Tap the gift whenever you're ready. ♡</p>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="section-inner">
+        <div class="section-kicker">Until all the Christmases to come</div>
+        <h2>You're my favorite part.</h2>
+        <div class="big-heart">♥</div>
+        <p class="intro" style="margin-top:18px">God bless and Merry Christmas, Hannie kooo hihi.<br />P.S. I MISS YOUUU HUHUHU<br /><strong>#ILoveYouuu</strong></p>
+        <button class="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Read it again ↑</button>
+      </div>
+    </section>
+  </main>
+  <footer>MADE WITH LOVE · CHRISTMAS 2026 · LANDER ♡ HANNIE</footer>
+
+  <script>
+    // 33 photos arranged in a horizontally symmetrical heart (pix1.png through pix33.png).
+    // Each row is centered on the same middle axis to keep both sides balanced.
+    const heartSlots = [
+      [0, 0], [0, 1], [0, 7], [0, 8],
+      [1, 0], [1, 1], [1, 2], [1, 6], [1, 7], [1, 8],
+      [2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7],
+      [3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7],
+      [4, 2], [4, 3], [4, 4], [4, 5], [4, 6],
+      [5, 3], [5, 4], [5, 5],
+      [6, 4]
+    ];
+    const gallery = document.getElementById("gallery");
+    heartSlots.forEach(([row, column], index) => {
+      const card = document.createElement("div");
+      card.className = "polaroid";
+      card.style.gridRow = String(row + 1);
+      card.style.gridColumn = String(column + 1);
+
+      const img = document.createElement("img");
+      img.src = `pix${index + 1}.png`;
+      img.alt = `Memory ${index + 1}`;
+      img.loading = "lazy";
+      img.onerror = () => {
+        img.alt = `Add pix${index + 1}.png to show this memory`;
+        img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='100%25' height='100%25' fill='%23eee4d8'/%3E%3Ctext x='50%25' y='48%25' text-anchor='middle' fill='%238b1e2d' font-size='24' font-family='Georgia'%3EYour photo here%3C/text%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' fill='%23735e5b' font-size='17'%3Epix${index + 1}.png%3C/text%3E%3C/svg%3E";
+      };
+      card.append(img);
+      gallery.append(card);
+    });
+
+    const gift = document.getElementById("gift");
+    const message = document.getElementById("surpriseMessage");
+    let opened = false;
+    function openGift() {
+      if (opened) return;
+      opened = true;
+      message.textContent = "Surprise! Your present is a promise: I'll keep choosing you, cheering for you, and making more memories with you. You deserve all the love and happiness in the world. Merry Christmas, Hannie. ♡";
+      gift.style.transform = "scale(1.12) rotate(5deg)";
+      for (let i = 0; i < 24; i++) {
+        const heart = document.createElement("span");
+        heart.textContent = ["♥", "✦", "♡"][i % 3];
+        heart.style.cssText = `position:fixed;left:${Math.random()*100}vw;top:${35+Math.random()*45}vh;color:${i%2 ? "#e6c17a" : "#d95d68"};font-size:${16+Math.random()*22}px;z-index:30;pointer-events:none;animation:fall ${2+Math.random()*2}s linear forwards`;
+        document.body.append(heart);
+        setTimeout(() => heart.remove(), 4200);
+      }
+    }
+    gift.addEventListener("click", openGift);
+    gift.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openGift(); } });
+
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    musicBtn.addEventListener("click", async () => {
+      if (music.paused) {
+        try { await music.play(); musicBtn.textContent = "♫ Pause music"; }
+        catch { musicBtn.textContent = "Add music/song.mp3"; }
+      } else { music.pause(); musicBtn.textContent = "♫ Play music"; }
+    });
+
+    const snow = document.getElementById("snow");
+    for (let i = 0; i < 42; i++) {
+      const flake = document.createElement("span");
+      flake.className = "flake";
+      flake.textContent = "❄";
+      flake.style.left = `${Math.random()*100}%`;
+      flake.style.fontSize = `${8+Math.random()*12}px`;
+      flake.style.animationDuration = `${7+Math.random()*12}s`;
+      flake.style.animationDelay = `${-Math.random()*18}s`;
+      snow.append(flake);
+    }
+  </script>
 </body>
 </html>
