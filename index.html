@@ -93,7 +93,8 @@
     .music-control {
       position: fixed; z-index: 20; right: 18px; top: 18px; border-radius: 99px;
       background: #fff8e9ee; color: var(--deep); border: 1px solid #e6c17a;
-      padding: 10px 15px; font: 12px Arial, sans-serif; box-shadow: 0 5px 18px #0002;
+      padding: 10px 16px; font: 12px Arial, sans-serif; box-shadow: 0 5px 18px #0002;
+      max-width: min(320px, calc(100vw - 36px)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     /* Sections */
@@ -298,11 +299,14 @@
   </div>
 
   <div class="snow" id="snow"></div>
-  <audio id="bgMusic" loop>
-    <!-- Put your music file at music/song.mp3, or change this path. -->
+  <audio id="bgMusic" loop preload="metadata">
+    <source src="music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.mp3" type="audio/mpeg" />
+    <source src="music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.m4a" type="audio/mp4" />
+    <source src="music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.ogg" type="audio/ogg" />
+    <source src="music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.wav" type="audio/wav" />
     <source src="music/song.mp3" type="audio/mpeg" />
   </audio>
-  <button class="music-control" id="musicBtn" type="button">♫ Play music</button>
+  <button class="music-control" id="musicBtn" type="button" title="It's Beginning to Look a Lot Like Christmas — Johnny Mathis">♫ Play music</button>
 
   <header class="hero">
     <div class="hero-inner">
@@ -444,21 +448,63 @@
     // ---------- Music ----------
     const music = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn");
+    const SONG_LABEL = "Johnny Mathis";
+    const MUSIC_CANDIDATES = [
+      "music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.mp3",
+      "music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.m4a",
+      "music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.ogg",
+      "music/Johnny%20Mathis%20-%20It's%20Beginning%20to%20Look%20a%20Lot%20Like%20Christmas.wav",
+      "music/song.mp3"
+    ];
+    let musicCandidateIdx = 0;
+    let musicLoadFailed = false;
+
+    function syncMusicLabel() {
+      if (musicLoadFailed) {
+        musicBtn.textContent = "♫ Check music/ filename";
+      } else if (!music.paused) {
+        musicBtn.textContent = `♫ Pause (${SONG_LABEL})`;
+      } else {
+        musicBtn.textContent = `♫ Play (${SONG_LABEL})`;
+      }
+    }
+
+    music.addEventListener("error", () => {
+      musicCandidateIdx++;
+      if (musicCandidateIdx < MUSIC_CANDIDATES.length) {
+        music.src = MUSIC_CANDIDATES[musicCandidateIdx];
+        music.load();
+      } else {
+        musicLoadFailed = true;
+        syncMusicLabel();
+      }
+    }, true);
+
+    music.addEventListener("play", syncMusicLabel);
+    music.addEventListener("pause", syncMusicLabel);
+
     async function tryPlayMusic() {
       try {
         await music.play();
-        musicBtn.textContent = "♫ Pause music";
+        musicLoadFailed = false;
       } catch {
-        musicBtn.textContent = "♫ Play music";
+        // Autoplay may still be blocked until another tap; keep label accurate.
       }
+      syncMusicLabel();
     }
+
     musicBtn.addEventListener("click", async () => {
       if (music.paused) {
-        try { await music.play(); musicBtn.textContent = "♫ Pause music"; }
-        catch { musicBtn.textContent = "Add music/song.mp3"; }
+        if (musicLoadFailed) {
+          musicCandidateIdx = 0;
+          musicLoadFailed = false;
+          music.src = MUSIC_CANDIDATES[0];
+          music.load();
+        }
+        await tryPlayMusic();
       } else {
         music.pause();
-        musicBtn.textContent = "♫ Play music";
+        syncMusicLabel();
       }
     });
 
