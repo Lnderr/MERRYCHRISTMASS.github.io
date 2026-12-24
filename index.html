@@ -261,6 +261,79 @@
     }
     .coupon.redeemed .coupon-btn { background: var(--green); cursor: default; }
 
+    /* Girlfriend Question Section */
+    .gf-section {
+      background: radial-gradient(circle at 50% 20%, #a9434e 0, var(--red) 55%, var(--deep) 100%);
+      color: var(--cream);
+      text-align: center;
+    }
+    .gf-section h2 { color: var(--cream); }
+    .gf-section .section-kicker { color: var(--gold); }
+    .gf-card {
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(67, 18, 29, 0.62);
+      border: 1px solid rgba(230, 193, 122, 0.65);
+      border-radius: 22px;
+      padding: 40px 26px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+    .gf-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      min-height: 120px;
+      position: relative;
+      margin-top: 10px;
+    }
+    .gf-yes {
+      font-size: 15px;
+      padding: 15px 34px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      z-index: 2;
+    }
+    .gf-no {
+      border: 1px solid rgba(255, 234, 220, 0.55);
+      background: rgba(255, 247, 233, 0.14);
+      color: var(--cream);
+      padding: 13px 24px;
+      border-radius: 999px;
+      font: 13px Arial, sans-serif;
+      transition: transform 0.18s ease, opacity 0.25s ease;
+      z-index: 1;
+    }
+    .gf-tease {
+      min-height: 24px;
+      margin: 10px 0 0;
+      font: italic 14px Georgia, serif;
+      color: #ffd9c2;
+    }
+    .gf-answer {
+      display: none;
+      margin-top: 22px;
+      padding: 22px 18px;
+      border-radius: 16px;
+      background: rgba(255, 247, 233, 0.12);
+      border: 1px dashed var(--gold);
+      animation: slideUp 0.5s ease forwards;
+    }
+    .gf-answer.show { display: block; }
+    .gf-answer h3 {
+      margin: 0 0 8px;
+      font-size: 1.7rem;
+      font-weight: 400;
+      color: var(--gold);
+    }
+    .gf-answer p {
+      margin: 0;
+      font: 15px/1.7 Arial, sans-serif;
+      color: #fff3e6;
+    }
+
     /* Final & Hug Meter */
     .final { text-align: center; background: #fff7e9; padding-bottom: 110px; }
     .final .big-heart { color: var(--red); font-size: 55px; animation: pulse 1.5s ease-in-out infinite; cursor: pointer; display: inline-block; }
@@ -376,6 +449,26 @@
         </div>
         <p id="surpriseMessage">0 / 3 taps ♡</p>
         <div class="coupons-grid" id="couponsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Will You Be My Girlfriend? -->
+    <section class="gf-section" id="gfSection">
+      <div class="section-inner">
+        <div class="section-kicker">The real Christmas wish</div>
+        <h2>Will you be my girlfriend?</h2>
+        <p class="intro" style="color:#ffeadc">No rush, no pressure—just me asking properly because I'd love to call you mine officially.</p>
+        <div class="gf-card" id="gfCard">
+          <div class="gf-stage" id="gfStage">
+            <button type="button" class="button gf-yes" id="gfYesBtn">Yes, obviously ♡</button>
+            <button type="button" class="gf-no" id="gfNoBtn">No</button>
+          </div>
+          <p class="gf-tease" id="gfTease"></p>
+          <div class="gf-answer" id="gfAnswer">
+            <h3>Official!! ♡</h3>
+            <p>Merry Christmas, my girlfriend. Screenshot this and send it to me—I'm smiling so hard right now.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -780,6 +873,48 @@ God bless you always, my love. Merry Christmas, Hannie. ♡`;
     }
     gift.addEventListener("click", tapGift);
     gift.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tapGift(); } });
+
+    // ---------- Girlfriend Question ----------
+    const gfStage = document.getElementById("gfStage");
+    const gfYesBtn = document.getElementById("gfYesBtn");
+    const gfNoBtn = document.getElementById("gfNoBtn");
+    const gfTease = document.getElementById("gfTease");
+    const gfAnswer = document.getElementById("gfAnswer");
+    const noLines = [
+      "Nice try, that button is shy.",
+      "System error: 'No' is out of stock.",
+      "Hmm, I think you meant to tap gold.",
+      "Okay fine, you're still my favorite."
+    ];
+    let noCount = 0;
+
+    function dodgeNo() {
+      noCount++;
+      const stageRect = gfStage.getBoundingClientRect();
+      const btnRect = gfNoBtn.getBoundingClientRect();
+      const maxX = Math.max(0, stageRect.width - btnRect.width - 12);
+      const maxY = Math.max(0, stageRect.height - btnRect.height - 12);
+      const x = (Math.random() - 0.5) * maxX;
+      const y = (Math.random() - 0.5) * maxY;
+      gfNoBtn.style.transform = `translate(${x}px, ${y}px)`;
+      gfTease.textContent = noLines[(noCount - 1) % noLines.length];
+      const yesScale = Math.min(1.24, 1 + noCount * 0.05);
+      gfYesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    gfNoBtn.addEventListener("mouseenter", dodgeNo);
+    gfNoBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      dodgeNo();
+    });
+
+    gfYesBtn.addEventListener("click", (e) => {
+      gfStage.style.display = "none";
+      gfTease.textContent = "";
+      gfAnswer.classList.add("show");
+      const rect = e.target.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 34);
+    });
 
     // ---------- Virtual Hug Meter ----------
     let hugs = 0;
