@@ -546,11 +546,15 @@ God bless you always, my love. Merry Christmas, Hannie. ♡`;
       [5, 3], [5, 4], [5, 5],
       [6, 4]
     ];
+    const photoFiles = [
+      "pix1.jpg",
+      ...Array.from({ length: 32 }, (_, i) => `pix${i + 2}.png`)
+    ];
     // Customize any caption here!
     const captions = Array.from({ length: 33 }, (_, i) => `Memory #${i + 1} — one of my favorites with you ♡`);
     const gallery = document.getElementById("gallery");
-    const fallbackSrc = (n) =>
-      `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='100%25' height='100%25' fill='%23eee4d8'/%3E%3Ctext x='50%25' y='48%25' text-anchor='middle' fill='%238b1e2d' font-size='24' font-family='Georgia'%3EYour photo here%3C/text%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' fill='%23735e5b' font-size='17'%3Epix${n}.png%3C/text%3E%3C/svg%3E`;
+    const fallbackSrc = (filename) =>
+      `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='100%25' height='100%25' fill='%23eee4d8'/%3E%3Ctext x='50%25' y='48%25' text-anchor='middle' fill='%238b1e2d' font-size='24' font-family='Georgia'%3EYour photo here%3C/text%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' fill='%23735e5b' font-size='17'%3Ephotos/${filename}%3C/text%3E%3C/svg%3E`;
 
     const tileElements = [];
     const photoSources = [];
@@ -562,16 +566,32 @@ God bless you always, my love. Merry Christmas, Hannie. ♡`;
       card.style.gridRow = String(row + 1);
       card.style.gridColumn = String(column + 1);
 
+      const filename = photoFiles[index];
+      const baseNumber = index + 1;
+      const candidates = [
+        `photos/${filename}`,
+        `photos/pix${baseNumber}.png`,
+        `photos/pix${baseNumber}.jpg`,
+        `photos/pix${baseNumber}.jpeg`,
+        `photos/pix${baseNumber}.webp`
+      ].filter((v, i, arr) => arr.indexOf(v) === i);
+
       const img = document.createElement("img");
-      const src = `pix${index + 1}.png`;
-      photoSources.push(src);
-      img.src = src;
-      img.alt = `Memory ${index + 1}`;
+      let candidateIdx = 0;
+      photoSources.push(candidates[0]);
+      img.src = candidates[0];
+      img.alt = `Memory ${baseNumber}`;
       img.loading = "lazy";
       img.onerror = () => {
-        const fb = fallbackSrc(index + 1);
-        img.src = fb;
-        photoSources[index] = fb;
+        candidateIdx++;
+        if (candidateIdx < candidates.length) {
+          img.src = candidates[candidateIdx];
+          photoSources[index] = candidates[candidateIdx];
+        } else {
+          const fb = fallbackSrc(filename);
+          img.src = fb;
+          photoSources[index] = fb;
+        }
       };
 
       card.addEventListener("click", () => {
